@@ -15,6 +15,7 @@
     "data:seed": "tsx scripts/seed-directus.ts",
     "data:seed:recipes": "tsx scripts/seed-development-recipes.ts",
     "data:seed:images": "tsx scripts/seed-filmstock-images.ts",
+    "data:mirror:images": "tsx scripts/mirror-directus-images.ts",
     "data:pipeline": "npm run data:fetch && npm run data:transform && npm run data:enrich",
     "test:recommendation": "tsx scripts/test-recommendation.ts"
   },

@@ -1,0 +1,14 @@
+# Ziel: /etc/caddy/Caddyfile  (apt-Paket caddy)
+# Oder als Volume in einem Caddy-Container unter /opt/caddy/
+
+# --- latenta.dev CMS ---
+cms.latenta.dev {
+	encode gzip
+	reverse_proxy 127.0.0.1:8055
+}
+
+# --- weiteres Projekt (Beispiel, auskommentiert) ---
+# app.anderes-projekt.ch {
+# 	encode gzip
+# 	reverse_proxy 127.0.0.1:8060
+# }

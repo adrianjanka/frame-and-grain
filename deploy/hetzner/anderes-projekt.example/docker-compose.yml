@@ -1,0 +1,10 @@
+# Beispiel: /opt/anderes-projekt/docker-compose.yml
+# Anderen Host-Port wählen (nicht 8055) – Caddy mappt die Subdomain darauf.
+
+services:
+  app:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:8060:80'
+    # ... dein echter Stack
