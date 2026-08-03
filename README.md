@@ -119,6 +119,41 @@ Nächste Session: Deploy und Abgabe-Polish. Siehe [Dokumentation.md](Dokumentati
 **Vergleich:** In der Datenbank Filme mit «+» markieren → sticky Bar → Vergleichstabelle.  
 **SEO:** Canonical/OG über `NUXT_PUBLIC_SITE_URL` (Default `https://latenta.dev`), FAQ unter `/faq`, Sitemap unter `/sitemap.xml`.
 
+## Deployment (Vercel + gehostetes Directus)
+
+Vercel hostet nur die Nuxt-App. Directus braucht ein eigenes Hosting (z. B. Railway, Render, Fly.io, Directus Cloud) mit Postgres.
+
+### 1. Directus produktiv
+
+1. Postgres + Directus deployen (gleiche Stack-Idee wie `docker/docker-compose.yml`)
+2. Schema & Daten: lokal `npm run directus:setup`, dann Seed (`data:seed`, `data:seed:recipes`, Bilder)
+3. Oder Snapshot/Export von lokalem Directus auf die Prod-Instanz übernehmen
+4. Static Token in Directus Admin erzeugen (nur Lesen fürs Frontend reicht für die Public-API)
+5. CORS auf die Frontend-Domain erlauben (z. B. `https://latenta.dev` und Vercel-Preview-URLs)
+
+### 2. Vercel-Projekt
+
+1. GitHub-Repo mit Vercel verbinden (Framework: Nuxt)
+2. Environment Variables setzen:
+
+| Variable | Wo | Beispiel |
+|----------|-----|----------|
+| `NUXT_PUBLIC_SITE_URL` | Public | `https://latenta.dev` |
+| `NUXT_PUBLIC_DIRECTUS_URL` | Public | `https://cms.latenta.dev` |
+| `DIRECTUS_URL` | Server | dieselbe Directus-URL |
+| `DIRECTUS_TOKEN` | Server (secret) | Static Token |
+| `ANTHROPIC_API_KEY` | Server (secret) | für Weg B |
+
+3. Domain `latenta.dev` in Vercel + DNS (A/CNAME gemäss Vercel)
+4. Deploy → Smoke-Test: Start, Fragebogen, Bildanalyse, DB, Vergleich, Labor, FAQ, 404
+
+### 3. Kurz prüfen nach Go-Live
+
+- `/sitemap.xml` erreichbar
+- Kein «Mock-Daten»-Hinweis (Directus erreichbar)
+- Weg B mit echtem Upload
+- OG-Vorschau (z. B. opengraph.xyz)
+
 ## Dokumentation
 
 Fortlaufendes Entwicklungsjournal mit Entscheidungen und Reflexion: [Dokumentation.md](Dokumentation.md)

@@ -449,3 +449,4 @@ Der Vergleichsmodus bleibt bewusst klein: Auswahl per Toggle auf der Karte (ohne
 | 2026-08-03 | Phase 6: Weg B KI-Bildanalyse (Path-Chooser, Upload, Vision-API, Ergebnis) |
 | 2026-08-03 | Phase 6b: Vergleichsmodus (Toggle, CompareBar, /database/compare) |
 | 2026-08-03 | SEO/GEO: useSeoPage, JSON-LD, FAQ, sitemap.xml, og.jpg |
+| 2026-08-03 | Custom error.vue (404/500 im Branding) |
