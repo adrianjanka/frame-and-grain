@@ -8,8 +8,20 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'latenta.dev',
+      title: 'Analogfotografie – Filmempfehlung & Labor',
+      titleTemplate: '%s · latenta.dev',
       htmlAttrs: { lang: 'de' },
+      meta: [
+        {
+          name: 'description',
+          content:
+            'latenta.dev hilft Analog-Einsteiger:innen bei der Filmwahl: Fragebogen oder KI-Bildanalyse, Filmstock-Datenbank und Entwicklungsassistent für 35mm.',
+        },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:site_name', content: 'latenta.dev' },
+        { property: 'og:locale', content: 'de_CH' },
+        { name: 'twitter:card', content: 'summary_large_image' },
+      ],
       script: [
         {
           innerHTML: `(function(){try{var t=localStorage.getItem('latenta-theme');if(t==='light')document.documentElement.classList.remove('dark');else document.documentElement.classList.add('dark')}catch(e){document.documentElement.classList.add('dark')}})()`,
@@ -34,6 +46,7 @@ export default defineNuxtConfig({
     anthropicApiKey: process.env.ANTHROPIC_API_KEY,
     public: {
       directusUrl: process.env.NUXT_PUBLIC_DIRECTUS_URL,
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://latenta.dev',
     },
   },
 })

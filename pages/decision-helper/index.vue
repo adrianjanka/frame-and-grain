@@ -1,22 +1,35 @@
 <script setup lang="ts">
 import type { QuestionnaireAnswers } from '~/data/questionnaire'
+import type { AnalyzeImageResponse } from '~/types/analyze-image'
 import type { FilmRecommendation } from '~/utils/recommendation'
 
-useSeoMeta({
-  title: 'Film Decision Helper – latenta.dev',
-  description: 'Filmempfehlung per Fragebogen oder KI-Bildanalyse.',
+useSeoPage({
+  title: 'Film Decision Helper',
+  description:
+    'Analogfilm empfehlen lassen: in sechs Fragen oder per KI-Bildanalyse. Top-3-Empfehlungen aus published 35mm-Filmstocks.',
+  path: '/decision-helper',
 })
 
-type View = 'questionnaire' | 'loading' | 'results' | 'empty'
+type View = 'choose' | 'questionnaire' | 'upload' | 'loading' | 'results' | 'empty'
+type ResultMode = 'questionnaire' | 'image'
 
-const view = ref<View>('questionnaire')
+const view = ref<View>('choose')
+const resultMode = ref<ResultMode>('questionnaire')
 const answers = ref<QuestionnaireAnswers | null>(null)
 const recommendations = ref<FilmRecommendation[]>([])
+const analysisSummary = ref<string | null>(null)
 
 const { getRecommendationsFromAnswers, source, error } = useFilmRecommendation()
 
+function handleChoose(path: 'questionnaire' | 'image') {
+  analysisSummary.value = null
+  view.value = path === 'questionnaire' ? 'questionnaire' : 'upload'
+}
+
 async function handleComplete(completedAnswers: QuestionnaireAnswers) {
+  resultMode.value = 'questionnaire'
   answers.value = completedAnswers
+  analysisSummary.value = null
   view.value = 'loading'
 
   try {
@@ -29,36 +42,54 @@ async function handleComplete(completedAnswers: QuestionnaireAnswers) {
   }
 }
 
+function handleAnalyzed(result: AnalyzeImageResponse) {
+  resultMode.value = 'image'
+  answers.value = result.answers
+  analysisSummary.value = result.summary
+  recommendations.value = result.recommendations
+  view.value = result.recommendations.length > 0 ? 'results' : 'empty'
+}
+
 function handleRestart() {
   answers.value = null
   recommendations.value = []
-  view.value = 'questionnaire'
+  analysisSummary.value = null
+  resultMode.value = 'questionnaire'
+  view.value = 'choose'
 }
 </script>
 
 <template>
   <div>
+    <DecisionHelperPathChooser
+      v-if="view === 'choose'"
+      @choose="handleChoose"
+    />
+
     <DecisionHelperQuestionnaireFlow
-      v-if="view === 'questionnaire'"
+      v-else-if="view === 'questionnaire'"
       @complete="handleComplete"
     />
 
-    <div
+    <DecisionHelperImageUploadFlow
+      v-else-if="view === 'upload'"
+      @analyzed="handleAnalyzed"
+      @back="view = 'choose'"
+    />
+
+    <DecisionHelperResultLoadingSkeleton
       v-else-if="view === 'loading'"
-      class="mx-auto flex min-h-[50vh] max-w-lg flex-col items-center justify-center px-6 text-center"
-    >
-      <p class="font-display text-2xl uppercase text-text">
-        Filme werden gematcht…
-      </p>
-      <p class="mt-3 text-sm text-text-muted">
-        Deine Antworten werden mit unserer Filmstock-Datenbank abgeglichen.
-      </p>
-    </div>
+      label="Einen Moment"
+      title="Filme werden gematcht…"
+      hint="Deine Antworten werden mit unserer Filmstock-Datenbank abgeglichen."
+    />
 
     <DecisionHelperResultList
       v-else-if="view === 'results' && answers"
       :recommendations="recommendations"
       :answers="answers"
+      :summary="analysisSummary"
+      :mode="resultMode"
       @restart="handleRestart"
     />
 
@@ -70,7 +101,10 @@ function handleRestart() {
         Keine passenden Filme
       </h2>
       <p class="mt-4 text-text-muted">
-        Für diese Kombination haben wir leider keine Treffer. Versuch es mit anderen Antworten.
+        Für diese Kombination haben wir leider keine Treffer. Versuch es mit einem anderen Weg.
+      </p>
+      <p v-if="analysisSummary" class="mt-3 text-sm text-text-subtle">
+        {{ analysisSummary }}
       </p>
       <p v-if="error" class="mt-2 text-xs text-text-subtle">
         {{ error }} (Quelle: {{ source }})

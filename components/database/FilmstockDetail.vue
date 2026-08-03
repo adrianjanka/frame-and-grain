@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import tagDefinitions from '~/data/stimmungs-tags.json'
 import type { DirectusFile, Filmstock, StimmungsTag } from '~/types/filmstock'
 
 const props = defineProps<{
@@ -7,11 +8,16 @@ const props = defineProps<{
 
 const { assetUrl } = useDirectusAsset()
 
+const SLUG_TO_NAME = Object.fromEntries(
+  tagDefinitions.map(tag => [tag.slug, tag.name]),
+) as Record<string, string>
+
 const tagLabels = computed(() => {
   if (!props.film.stimmungs_tags) return []
   return props.film.stimmungs_tags.map((tag) => {
-    if (typeof tag === 'string') return tag
-    return (tag as StimmungsTag).slug
+    if (typeof tag === 'string') return SLUG_TO_NAME[tag] ?? tag
+    const t = tag as StimmungsTag
+    return t.name || SLUG_TO_NAME[t.slug] || t.slug
   })
 })
 

@@ -2,9 +2,11 @@
 import type { Filmstock } from '~/types/filmstock'
 import type { FilmstockFilterState } from '~/composables/useFilmstockFilters'
 
-useSeoMeta({
-  title: 'Filmstock-Datenbank – latenta.dev',
-  description: 'Charakterkarten, Filter und Vergleichsmodus für Analogfilme.',
+useSeoPage({
+  title: 'Filmstock-Datenbank',
+  description:
+    'Analogfilme durchstöbern: Charakterkarten mit ISO, Körnung und Kontrast, Filter, Suche und Vergleichsmodus für bis zu drei 35mm-Filme.',
+  path: '/database',
 })
 
 const PER_PAGE = 12
@@ -30,16 +32,24 @@ const {
   prevPage,
 } = usePagination(filteredFilms, PER_PAGE)
 
+const { count } = useFilmCompare()
+
 function handleFilterChange(key: keyof FilmstockFilterState, value: string) {
   setFilter(key, value as FilmstockFilterState[typeof key])
 }
 </script>
 
 <template>
-  <div class="mx-auto max-w-lg px-6 pb-16 pt-8 sm:max-w-xl sm:px-8 sm:pt-10">
+  <div
+    class="mx-auto max-w-lg px-6 pt-8 sm:max-w-xl sm:px-8 sm:pt-10"
+    :class="count > 0 ? 'pb-36' : 'pb-16'"
+  >
     <h1 class="font-display text-[2rem] uppercase leading-none text-text sm:text-[2rem]">
       Filmstocks
     </h1>
+    <p class="mt-3 text-sm text-text-muted">
+      Published 35mm-Filmstocks mit Charakterkarten. Bis zu 3 Filme mit «+» markieren und vergleichen.
+    </p>
 
     <div class="mt-6 space-y-5">
       <DatabaseFilterChips
@@ -78,5 +88,7 @@ function handleFilterChange(key: keyof FilmstockFilterState, value: string) {
     <p v-if="source === 'mock' && !pending" class="mt-8 text-center text-xs text-text-subtle">
       Mock-Daten (Directus nicht erreichbar)
     </p>
+
+    <DatabaseCompareBar />
   </div>
 </template>

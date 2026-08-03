@@ -6,8 +6,15 @@
       </p>
       <nav
         class="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm"
-        aria-label="Rechtliches"
+        aria-label="Footer-Navigation"
       >
+        <NuxtLink
+          to="/faq"
+          class="text-text-muted transition hover:text-text"
+        >
+          FAQ
+        </NuxtLink>
+        <span class="text-border-strong" aria-hidden="true">·</span>
         <NuxtLink
           to="/impressum"
           class="text-text-muted transition hover:text-text"

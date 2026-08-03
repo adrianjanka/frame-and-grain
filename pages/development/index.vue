@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import type { Entwicklungsrezept, Filmstock } from '~/types/filmstock'
 
-useSeoMeta({
-  title: 'Entwicklungsassistent – latenta.dev',
-  description: 'Schritt-für-Schritt-Laborbegleitung mit Timer.',
+useSeoPage({
+  title: 'Entwicklungsassistent',
+  description:
+    'Analogfilm entwickeln mit Schritt-für-Schritt-Assistent: S/W- und C-41-Rezepte, Timer mit Pause – mobil optimiert fürs Labor.',
+  path: '/development',
 })
 
 function getFilmstockId(recipe: Entwicklungsrezept): string {

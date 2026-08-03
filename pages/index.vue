@@ -1,7 +1,9 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: 'latenta.dev – Analogfotografie',
-  description: 'Filmempfehlung, Filmstock-Datenbank und Entwicklungsassistent für Analogfotograf:innen.',
+useSeoPage({
+  title: 'Analogfilm finden',
+  description:
+    'Finde deinen ersten 35mm-Analogfilm: per Fragebogen oder KI-Bildanalyse, mit Filmstock-Datenbank, Vergleichsmodus und Entwicklungsassistent für C-41 und Schwarzweiss.',
+  path: '/',
 })
 
 const features = [
@@ -31,11 +33,11 @@ const features = [
     </h1>
 
     <p class="mt-5 text-[15px] leading-relaxed text-text-muted">
-      6 Fragen. Drei Empfehlungen. Kein Rätselraten in der Dunkelkammer.
+      Sechs Fragen oder ein Foto – drei Filmempfehlungen. Kein Rätselraten in der Dunkelkammer.
     </p>
 
     <SharedAppButton to="/decision-helper" variant="primary" class="mt-8 w-full">
-      Fragebogen starten
+      Film finden
     </SharedAppButton>
 
     <div class="mt-6 flex flex-col gap-4">

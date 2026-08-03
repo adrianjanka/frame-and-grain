@@ -102,15 +102,22 @@ latenta-dev/
 
 Details: [docker/SCHEMA.md](docker/SCHEMA.md)
 
-## Aktueller Stand (10. Juli 2026)
+## Aktueller Stand (3. August 2026)
 
 | Erledigt | Ausstehend |
 |----------|------------|
-| Design, Fragebogen (Weg A), Datenbank, Entwicklungsassistent | Weg B KI-Bildanalyse |
-| Bild-Infrastruktur (5A) + Motion (5B) + Legal/Favicon (5C) | Vergleichsmodus Datenbank |
-| Film-API-Pipeline, KI-Anreicherung | Restliche Unsplash-Bilder (gestaffelt) |
+| Design, Fragebogen (Weg A), Datenbank, Entwicklungsassistent | Restliche Unsplash-Bilder (gestaffelt) |
+| Bild-Infrastruktur (5A) + Motion (5B) + Legal/Favicon (5C) | Deploy / Abgabe-Polish |
+| Film-API-Pipeline, KI-Anreicherung | |
+| Weg B KI-Bildanalyse (Claude Vision → Matcher) | |
+| Vergleichsmodus Datenbank (max. 3 Filme) | |
+| SEO/GEO (FAQ, JSON-LD, Sitemap, OG) | |
 
-Nächste Session: Weg B + Vergleichsmodus. Siehe [Dokumentation.md](Dokumentation.md).
+Nächste Session: Deploy und Abgabe-Polish. Siehe [Dokumentation.md](Dokumentation.md).
+
+**Weg B:** `ANTHROPIC_API_KEY` in `.env` setzen, dann unter `/decision-helper` → «Foto analysieren».  
+**Vergleich:** In der Datenbank Filme mit «+» markieren → sticky Bar → Vergleichstabelle.  
+**SEO:** Canonical/OG über `NUXT_PUBLIC_SITE_URL` (Default `https://latenta.dev`), FAQ unter `/faq`, Sitemap unter `/sitemap.xml`.
 
 ## Dokumentation
 

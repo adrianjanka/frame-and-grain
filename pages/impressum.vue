@@ -1,7 +1,8 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: 'Impressum – latenta.dev',
-  description: 'Angaben gemäss Schweizer Recht / Anbieterkennzeichnung für latenta.dev.',
+useSeoPage({
+  title: 'Impressum',
+  description: 'Impressum und Anbieterkennzeichnung für latenta.dev – Lehrprojekt FHGR von Adrian Janka.',
+  path: '/impressum',
 })
 </script>
 

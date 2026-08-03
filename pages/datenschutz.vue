@@ -1,7 +1,9 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: 'Datenschutz – latenta.dev',
-  description: 'Datenschutzerklärung für latenta.dev (Schweizer DSG).',
+useSeoPage({
+  title: 'Datenschutz',
+  description:
+    'Datenschutzerklärung für latenta.dev nach Schweizer DSG – inkl. Hinweise zur KI-Bildanalyse (Anthropic) und Hosting.',
+  path: '/datenschutz',
 })
 </script>
 
@@ -71,6 +73,12 @@ useSeoMeta({
             deiner Antworten auf unseren Servern statt.
           </li>
           <li>
+            <strong class="text-text">KI-Bildanalyse (Weg&nbsp;B):</strong>
+            Wenn du ein Bild hochlädst, wird es transient an unseren Server und von dort
+            an die Anthropic API (Claude) übermittelt, um Licht, Stimmung und Motiv
+            abzuleiten. Das Bild wird bei uns nicht dauerhaft gespeichert.
+          </li>
+          <li>
             <strong class="text-text">Keine Tracking-Cookies:</strong>
             Es werden derzeit keine Analyse- oder Werbe-Cookies gesetzt.
           </li>
@@ -103,11 +111,13 @@ useSeoMeta({
             und werden über unser CMS ausgeliefert.
           </li>
           <li>
-            <strong class="text-text">KI-Bildanalyse (geplant / Weg&nbsp;B):</strong>
-            Wenn du ein Bild zur Analyse hochlädst, wird es serverseitig an die
-            Anthropic API (Claude) übermittelt, um Stimmungs-Tags und Empfehlungen
-            abzuleiten. Lade keine Bilder mit sensiblen Personendaten Dritter hoch,
-            ohne deren Einwilligung.
+            <strong class="text-text">KI-Bildanalyse (Weg&nbsp;B / Anthropic):</strong>
+            Bei Nutzung von «Foto analysieren» wird das Bild serverseitig an die
+            Anthropic API (Claude Vision) übermittelt, um Fragebogen-ähnliche
+            Merkmale und Filmempfehlungen abzuleiten. Es findet keine dauerhafte
+            Speicherung des Bildes auf unseren Servern statt. Es gelten zusätzlich
+            die Datenschutzbestimmungen von Anthropic. Lade keine Bilder mit
+            sensiblen Personendaten Dritter hoch, ohne deren Einwilligung.
           </li>
         </ul>
       </div>
@@ -147,8 +157,8 @@ useSeoMeta({
           7. Änderungen
         </h2>
         <p class="mt-3">
-          Diese Erklärung kann angepasst werden, wenn sich Funktionen der Website ändern
-          (z.&nbsp;B. Einführung der KI-Bildanalyse). Stand: Juli 2026.
+          Diese Erklärung kann angepasst werden, wenn sich Funktionen der Website ändern.
+          Stand: August 2026.
         </p>
       </div>
     </section>

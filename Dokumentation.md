@@ -7,18 +7,21 @@ Abgabetermin: **7. August 2026**
 
 ---
 
-## Aktueller Stand (10. Juli 2026)
+## Aktueller Stand (3. August 2026)
 
-**Erledigt:** Phasen 1–5B, plus Legal (Impressum/Datenschutz) und Favicon.
+**Erledigt:** Phasen 1–6b, SEO/GEO-Basis (FAQ, Structured Data, Sitemap), Legal und Favicon.
 
-**Nächste Session:** Weg B (KI-Bildanalyse) + kleiner Vergleichsmodus in der Datenbank.
+**Nächste Session:** Deploy (Vercel + Directus Hosting) und README-Reflexion finalisieren.
 
 | Was | Wo nachschlagen |
 |-----|-----------------|
 | Datenbank-UI | `pages/database/`, `components/database/` |
+| Vergleichsmodus | `composables/useFilmCompare.ts`, `pages/database/compare.vue` |
 | Filter-Logik | `composables/useFilmstockFilters.ts` |
 | Film-API | `server/api/filmstocks.get.ts`, `server/api/filmstocks/[id].get.ts` |
 | Fragebogen-UI | `pages/decision-helper/`, `components/decision-helper/` |
+| KI-Bildanalyse | `server/api/analyze-image.post.ts`, `server/utils/anthropic.ts` |
+| SEO / GEO | `composables/useSeoPage.ts`, `composables/useJsonLd.ts`, `pages/faq.vue`, `/sitemap.xml` |
 | Matcher testen | `npm run test:recommendation` |
 | Entwicklungsassistent | `pages/development/`, `components/development-assistant/` |
 | Rezepte seeden | `npm run data:seed:recipes` |
@@ -276,6 +279,48 @@ Pro Film ~6 Unsplash-Calls; bei Rate-Limit bricht das Script ab. Nach ~1 h erneu
 
 **Hinweis:** Postadresse im Impressum aktuell «auf Anfrage»; bei Bedarf ergänzen.
 
+## Phase 6 – Weg B KI-Bildanalyse (abgeschlossen)
+
+**Ziel:** Zweiter Einstieg im Decision Helper: Foto hochladen → Claude Vision → Top-3-Empfehlung.
+
+**Umgesetzt:**
+1. Path-Chooser (`PathChooser.vue`): Fragebogen vs. Foto analysieren
+2. Upload-UI (`ImageUploadFlow.vue`): Vorschau, clientseitige Verkleinerung (≤1280 px JPEG), Datenschutz-Hinweis
+3. `server/utils/anthropic.ts` – Claude Vision, JSON mit `answers` + `summary`
+4. `POST /api/analyze-image` – Vision → validierte `QuestionnaireAnswers` → `recommendFilms`
+5. Ergebnis mit Label «Via Bildanalyse» und sichtbarer Analyse-Zusammenfassung
+6. Datenschutz aktualisiert (KI aktiv, transient, Anthropic)
+
+**Entscheidungen:** Claude mappt auf dieselben Fragebogen-Enums (kein paralleler Tag-Matcher); ein API-Call inkl. Matching; Key nur serverseitig; Bild nicht speichern.
+
+## Phase 6b – Vergleichsmodus Datenbank (abgeschlossen)
+
+**Ziel:** Bis zu 3 Filme in der Datenbank markieren und Attribute nebeneinander vergleichen.
+
+**Umgesetzt:**
+1. `useFilmCompare` – Session-State, max. 3 IDs
+2. Toggle «+»/✓ auf Grid-Karten (Detail-Link bleibt erhalten)
+3. Sticky `CompareBar` ab 1 Auswahl, CTA ab 2 Filmen
+4. `/database/compare?ids=` mit `CompareTable` (ISO, Typ, Körnung, Kontrast, Belichtung, Farbcharakter, Tags)
+5. Mobile: horizontal scrollbar, sticky Attribut-Spalte
+
+**Entscheidungen:** Eigene Route statt Modal; max. 3; kein Diff-Highlighting; keine Beispielbild-Vergleiche in v1.
+
+## SEO & GEO (abgeschlossen)
+
+**Ziel:** Crawlbar und für generative Suche zitierbar machen – ohne Blog oder SEO-Modul-Ökosystem.
+
+**Umgesetzt:**
+1. `NUXT_PUBLIC_SITE_URL`, Title-Template, Canonical, Open Graph / Twitter Cards, `public/og.jpg`
+2. `robots.txt` + dynamische `/sitemap.xml` (statische Seiten + published Filme)
+3. JSON-LD: `WebSite` + `WebApplication` (Layout), `FAQPage`, Film-`CreativeWork`
+4. FAQ-Seite `/faq` mit 10 Fragen (native `<details>`), Footer-Link
+5. Page-Meta auf allen Kernseiten; Film-Detail nutzt Rollenfoto als `og:image` wenn vorhanden
+
+**Hinweis:** Ranking und Rich Results sind erst nach Live-Deploy messbar (Search Console / Schema-Tester).
+
+**Entscheidungen:** FAQ als eigene Seite (GEO-Hub); kein Analytics; kein `@nuxtjs/seo`-Bundle.
+
 ## Design & UX – Roadmap
 
 | Phase | Inhalt | Status |
@@ -290,8 +335,8 @@ Pro Film ~6 Unsplash-Calls; bei Rate-Limit bricht das Script ab. Nach ~1 h erneu
 | 5A | Bild-Infrastruktur (Rollenfotos + Beispielbilder + Unsplash-Seed) | **Erledigt** |
 | 5B | Animationen / Micro-Interactions | **Erledigt** |
 | 5C | Impressum, Datenschutz, Favicon | **Erledigt** |
-| 6 | Weg B (KI-Bildanalyse) | **Nächste Session** |
-| 6b | Vergleichsmodus Datenbank | **Nächste Session** |
+| 6 | Weg B (KI-Bildanalyse) | **Erledigt** |
+| 6b | Vergleichsmodus Datenbank | **Erledigt** |
 
 ---
 
@@ -320,6 +365,10 @@ Pro Film ~6 Unsplash-Calls; bei Rate-Limit bricht das Script ab. Nach ~1 h erneu
 | 2026-07-10 | Seed gestaffelt (`--limit`), Rate-Limit-Abbruch | Unsplash Demo 50 Requests/h |
 | 2026-07-10 | Phase 5B: sparsame Motion + reduced-motion | Hierarchie ohne UI-Lärm |
 | 2026-07-10 | Impressum + Datenschutz im Footer; Favicon SVG | Rechtliche Transparenz Lehrprojekt / FHGR |
+| 2026-08-03 | Weg B: Claude → QuestionnaireAnswers → bestehender Matcher | Progressive Enhancement, kein Parallel-Matcher |
+| 2026-08-03 | Ein API-Call (`analyze-image`) inkl. Empfehlung | Weniger Roundtrips, Key bleibt serverseitig |
+| 2026-08-03 | Vergleich: max. 3, eigene Route, Toggle auf Karte | Mobil nutzbar, Detail-Navigation bleibt |
+| 2026-08-03 | SEO/GEO: FAQ + JSON-LD + Sitemap, kein SEO-Bundle | Abgabetauglich, zitierbarer Content-Hub |
 
 ---
 
@@ -367,7 +416,15 @@ Motion bleibt sparsam: Page-Fade, gestaffelte Karten, Bild-Reveal und dezenter G
 
 ### Phase 5C
 
-Impressum und Datenschutz machen das Lehrprojekt abgabetauglich (Transparenz, DSG). Favicon stärkt den Markenauftritt im Browser-Tab. Nächste Session: Weg B (KI) und Vergleichsmodus.
+Impressum und Datenschutz machen das Lehrprojekt abgabetauglich (Transparenz, DSG). Favicon stärkt den Markenauftritt im Browser-Tab.
+
+### Phase 6
+
+Weg B nutzt Claude Vision, mappt aber bewusst auf dieselben Antwort-Enums wie der Fragebogen – der Matcher bleibt die einzige Scoring-Quelle. Die sichtbare Analyse-Zusammenfassung macht die KI-Nutzung transparent (FHGR). Clientseitige Bildverkleinerung senkt Latenz und Kosten; ohne API-Key gibt es eine klare 503-Meldung statt stiller Fehler.
+
+### Phase 6b
+
+Der Vergleichsmodus bleibt bewusst klein: Auswahl per Toggle auf der Karte (ohne Detail-Klick zu blockieren), sticky Bar, Attribut-Tabelle. Max. 3 Filme reicht für Einsteiger-Entscheidungen; Diff-Highlighting und Bildvergleiche wären Scope-Risiko vor Abgabe.
 
 ---
 
@@ -389,3 +446,6 @@ Impressum und Datenschutz machen das Lehrprojekt abgabetauglich (Transparenz, DS
 | 2026-07-10 | `bild`→`directus_files`-Relation; Seed mit `--limit` wegen Unsplash 50/h |
 | 2026-07-10 | Phase 5B: Page-Transition, Stagger, Bild-Reveal, Grain, reduced-motion |
 | 2026-07-10 | Phase 5C: Impressum, Datenschutz, Favicon |
+| 2026-08-03 | Phase 6: Weg B KI-Bildanalyse (Path-Chooser, Upload, Vision-API, Ergebnis) |
+| 2026-08-03 | Phase 6b: Vergleichsmodus (Toggle, CompareBar, /database/compare) |
+| 2026-08-03 | SEO/GEO: useSeoPage, JSON-LD, FAQ, sitemap.xml, og.jpg |

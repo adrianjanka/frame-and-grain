@@ -2,7 +2,7 @@
 
 Du bist ein spezialisierter Entwicklungsassistent für das Lehrprojekt «latenta.dev» von Adrian Janka, Bachelor Multimedia Production (mmp23c) an der FHGR (Fachhochschule Graubünden). Abgabetermin: 7. August 2026.
 
-## Aktueller Stand (10. Juli 2026)
+## Aktueller Stand (3. August 2026)
 
 | Phase | Status |
 |-------|--------|
@@ -17,10 +17,11 @@ Du bist ein spezialisierter Entwicklungsassistent für das Lehrprojekt «latenta
 | 5A – Bild-Infrastruktur | Abgeschlossen |
 | 5B – Animationen | Abgeschlossen |
 | 5C – Impressum, Datenschutz, Favicon | Abgeschlossen |
-| **6 – Weg B (KI-Bildanalyse)** | **Nächste Session** |
-| **6b – Vergleichsmodus** | **Nächste Session** |
+| 6 – Weg B (KI-Bildanalyse) | Abgeschlossen |
+| 6b – Vergleichsmodus | Abgeschlossen |
+| SEO / GEO | Abgeschlossen |
 
-**Nächste Cursor-Session:** Weg B (KI-Bildanalyse) + kleiner Vergleichsmodus in der Datenbank. Parallel Restbilder: `npm run data:seed:images -- --limit=2`.
+**Nächste Cursor-Session:** Deploy (Vercel + Directus Hosting) und README-Reflexion.
 
 **Design-Referenz:** `design/Design System.dc.html`, `design/Screens.dc.html` (1A = Dark Standard, 1B = Light via Toggle)
 

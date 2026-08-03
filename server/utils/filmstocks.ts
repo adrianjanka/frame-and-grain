@@ -95,3 +95,43 @@ export function getMockFilmstocks(): Filmstock[] {
 export function getMockFilmstockById(id: string): Filmstock | undefined {
   return MOCK_FILMSTOCKS.find(film => film.id === id)
 }
+
+/** Published Filmstocks aus Directus, mit Mock-Fallback (für Matcher / Weg B). */
+export async function loadPublishedFilmstocks(): Promise<{
+  data: Filmstock[]
+  source: FilmstockSource
+}> {
+  const config = useRuntimeConfig()
+  const baseUrl = config.directusUrl as string | undefined
+  const token = config.directusToken as string | undefined
+
+  if (!baseUrl || !token) {
+    return { data: getMockFilmstocks(), source: 'mock' }
+  }
+
+  try {
+    const params = new URLSearchParams({
+      'filter[status][_eq]': 'published',
+      'fields': FILMSTOCK_FIELDS,
+      'limit': '-1',
+    })
+
+    const response = await $fetch<{ data: Record<string, unknown>[] }>(
+      `${baseUrl}/items/filmstocks?${params}`,
+      {
+        headers: { Authorization: `Bearer ${token}` },
+      },
+    )
+
+    const films = (response.data ?? []).map(normalizeFilmstock)
+
+    if (films.length === 0) {
+      return { data: getMockFilmstocks(), source: 'mock' }
+    }
+
+    return { data: films, source: 'directus' }
+  }
+  catch {
+    return { data: getMockFilmstocks(), source: 'mock' }
+  }
+}
