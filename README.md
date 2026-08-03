@@ -1,6 +1,9 @@
 # latenta.dev
 
-Webapplikation für Analogfotograf:innen – Lehrprojekt Bachelor Multimedia Production (mmp23c), FHGR. Abgabetermin: **7. August 2026**.
+Webapplikation für Analogfotograf:innen – Lehrprojekt Bachelor Multimedia Production (mmp23c), FHGR.  
+Abgabetermin: **7. August 2026**.
+
+**Live:** [https://latenta.dev](https://latenta.dev) · CMS: [https://cms.latenta.dev](https://cms.latenta.dev)
 
 ## Über das Projekt
 
@@ -15,51 +18,49 @@ latenta.dev unterstützt Analogfotograf:innen in drei Bereichen:
 | Bereich | Technologie |
 |---------|-------------|
 | Frontend | Nuxt 3, Vue 3, Tailwind CSS |
-| CMS / Datenbank | Directus (lokal via Docker/Postgres) |
-| Deployment | Vercel |
-| KI | Anthropic Claude API (serverseitig) |
+| CMS / Datenbank | Directus 11 + Postgres 16 |
+| Frontend-Hosting | Vercel (`latenta.dev`) |
+| CMS-Hosting | Hetzner Cloud VPS + Docker + Caddy (`cms.latenta.dev`) |
+| KI | Anthropic Claude API (serverseitig, Weg B + Daten-Anreicherung) |
 
-## Voraussetzungen
+## Aktueller Stand (3. August 2026)
 
-- Node.js 20+
-- npm
-- Docker & Docker Compose
+| Erledigt | Offen bis Abgabe |
+|----------|------------------|
+| Kernprodukt (Weg A/B, DB, Vergleich, Labor) | README-Reflexion / Limitierungen finalisieren |
+| SEO/GEO, FAQ, branded 404 | Git-History committen (Deploy-/Mirror-Dateien) |
+| Live-Deploy Vercel + Hetzner Directus | Optional: Impressum-Adresse, a11y-Polish |
+| Bilder auf Prod (Mirror von lokal) | Optional: Search Console / OG-Check |
 
 ## Lokales Setup
 
-### 1. Abhängigkeiten installieren
+### 1. Abhängigkeiten
 
 ```bash
 npm install
-```
-
-### 2. Umgebungsvariablen
-
-```bash
 cp .env.example .env
 ```
 
 `DIRECTUS_TOKEN` und optional `ANTHROPIC_API_KEY` setzen. Keys bleiben serverseitig.
 
-### 3. Directus starten
+### 2. Directus lokal
 
 ```bash
 docker compose -f docker/docker-compose.yml up -d
 ```
 
-Directus Admin: http://localhost:8055 (`adi.janka@bluewin.ch` / `directus`)
+Admin: http://localhost:8055
 
-### 4. Schema & Daten
+### 3. Schema & Daten
 
 ```bash
-npm run directus:setup   # Collections anlegen
-npm run data:seed        # Aus data/filmstocks.enriched.json importieren
-npm run data:seed:images # Optional: Unsplash → Rollenfotos + Beispiele (braucht UNSPLASH_ACCESS_KEY)
+npm run directus:setup
+npm run data:seed
+npm run data:seed:recipes
+npm run data:seed:images -- --limit=2   # Unsplash → lokal (optional)
 ```
 
-Volle Pipeline (Film API neu holen + KI-Anreicherung): `npm run data:pipeline && npm run data:seed`
-
-### 5. Entwicklungsserver
+### 4. Dev-Server
 
 ```bash
 npm run dev
@@ -77,86 +78,76 @@ App: http://localhost:3000
 | `npm run data:pipeline` | fetch → transform → enrich |
 | `npm run data:seed` | enriched.json → Directus |
 | `npm run data:seed:recipes` | Entwicklungsrezepte → Directus |
-| `npm run data:seed:images` | Unsplash → Directus Files (Rollenfotos + Beispiele); gestaffelt: `-- --limit=2` |
+| `npm run data:seed:images` | Unsplash → Directus Files |
+| `npm run data:mirror:images` | Bilder lokal → Prod spiegeln (ohne Unsplash) |
 | `npm run test:recommendation` | Matcher gegen Mock-Daten testen |
+
+## Deployment (Produktiv)
+
+| Schicht | URL / Ort |
+|---------|-----------|
+| Nuxt | Vercel → `https://latenta.dev` |
+| Directus + Postgres | Hetzner Cloud (`/opt/latenta`) hinter Caddy → `https://cms.latenta.dev` |
+
+Compose-/Caddy-Vorlagen: [`deploy/hetzner/`](deploy/hetzner/).
+
+### Vercel Environment Variables
+
+| Variable | Wert |
+|----------|------|
+| `NUXT_PUBLIC_SITE_URL` | `https://latenta.dev` |
+| `NUXT_PUBLIC_DIRECTUS_URL` | `https://cms.latenta.dev` |
+| `DIRECTUS_URL` | `https://cms.latenta.dev` |
+| `DIRECTUS_TOKEN` | Static Token (Server) |
+| `ANTHROPIC_API_KEY` | Anthropic Key (Server) |
+
+### Daten nach Prod
+
+```bash
+export DIRECTUS_URL="https://cms.latenta.dev"
+export DIRECTUS_TOKEN="…"
+npm run directus:setup
+npm run data:seed
+npm run data:seed:recipes
+
+# Bilder von lokalem Directus (ohne Unsplash):
+export DIRECTUS_SOURCE_URL="http://localhost:8055"
+export DIRECTUS_SOURCE_TOKEN="…"
+npm run data:mirror:images
+```
+
+## Limitierungen (MVP)
+
+- Fokus 35mm / published Filme (nicht der gesamte Katalog)
+- KI-Bildanalyse: Bild wird transient an Anthropic gesendet, nicht bei uns gespeichert
+- Kein Shop, keine Benutzerkonten, kein Analytics-Tracking
+- UI und Inhalte bewusst Deutsch (kein i18n vor Abgabe)
 
 ## Projektstruktur
 
 ```
 latenta-dev/
-├── components/          # UI nach Bereich (decision-helper, database, shared, …)
-├── composables/         # useDirectus, useFilmRecommendation, …
-├── data/                # Fragebogen, Tags, enriched JSON
-├── scripts/             # Datenpipeline, Directus-Setup
-├── server/api/          # KI-Bildanalyse (serverseitig)
-├── types/               # TypeScript ↔ Directus-Schema
-├── docker/              # Directus + Postgres, SCHEMA.md
+├── components/          # decision-helper, database, development-assistant, shared
+├── composables/         # Matching, SEO, Compare, Directus-Assets, …
+├── data/                # Fragebogen, Tags, enriched JSON, FAQ
+├── deploy/hetzner/      # Prod Compose + Caddy-Vorlagen
+├── scripts/             # Datenpipeline, Seed, Image-Mirror
+├── server/api/          # filmstocks, analyze-image, …
+├── docker/              # lokales Directus + Postgres
 └── Dokumentation.md     # Entwicklungsjournal
 ```
 
 ## Directus-Datenmodell
 
-- `filmstocks` – 121 Filme (19 published für Matcher)
+- `filmstocks` – 121 Filme (19 published für Matcher/UI)
 - `stimmungs_tags` – 25 Tags für Empfehlungslogik
-- `entwicklungsrezepte` – 12 published Rezepte (S/W + C-41), `npm run data:seed:recipes`
+- `entwicklungsrezepte` – 12 published Rezepte (S/W + C-41)
 
 Details: [docker/SCHEMA.md](docker/SCHEMA.md)
 
-## Aktueller Stand (3. August 2026)
-
-| Erledigt | Ausstehend |
-|----------|------------|
-| Design, Fragebogen (Weg A), Datenbank, Entwicklungsassistent | Restliche Unsplash-Bilder (gestaffelt) |
-| Bild-Infrastruktur (5A) + Motion (5B) + Legal/Favicon (5C) | Deploy / Abgabe-Polish |
-| Film-API-Pipeline, KI-Anreicherung | |
-| Weg B KI-Bildanalyse (Claude Vision → Matcher) | |
-| Vergleichsmodus Datenbank (max. 3 Filme) | |
-| SEO/GEO (FAQ, JSON-LD, Sitemap, OG) | |
-
-Nächste Session: Deploy und Abgabe-Polish. Siehe [Dokumentation.md](Dokumentation.md).
-
-**Weg B:** `ANTHROPIC_API_KEY` in `.env` setzen, dann unter `/decision-helper` → «Foto analysieren».  
-**Vergleich:** In der Datenbank Filme mit «+» markieren → sticky Bar → Vergleichstabelle.  
-**SEO:** Canonical/OG über `NUXT_PUBLIC_SITE_URL` (Default `https://latenta.dev`), FAQ unter `/faq`, Sitemap unter `/sitemap.xml`.
-
-## Deployment (Vercel + gehostetes Directus)
-
-Vercel hostet nur die Nuxt-App. Directus braucht ein eigenes Hosting (z. B. Railway, Render, Fly.io, Directus Cloud) mit Postgres.
-
-### 1. Directus produktiv
-
-1. Postgres + Directus deployen (gleiche Stack-Idee wie `docker/docker-compose.yml`)
-2. Schema & Daten: lokal `npm run directus:setup`, dann Seed (`data:seed`, `data:seed:recipes`, Bilder)
-3. Oder Snapshot/Export von lokalem Directus auf die Prod-Instanz übernehmen
-4. Static Token in Directus Admin erzeugen (nur Lesen fürs Frontend reicht für die Public-API)
-5. CORS auf die Frontend-Domain erlauben (z. B. `https://latenta.dev` und Vercel-Preview-URLs)
-
-### 2. Vercel-Projekt
-
-1. GitHub-Repo mit Vercel verbinden (Framework: Nuxt)
-2. Environment Variables setzen:
-
-| Variable | Wo | Beispiel |
-|----------|-----|----------|
-| `NUXT_PUBLIC_SITE_URL` | Public | `https://latenta.dev` |
-| `NUXT_PUBLIC_DIRECTUS_URL` | Public | `https://cms.latenta.dev` |
-| `DIRECTUS_URL` | Server | dieselbe Directus-URL |
-| `DIRECTUS_TOKEN` | Server (secret) | Static Token |
-| `ANTHROPIC_API_KEY` | Server (secret) | für Weg B |
-
-3. Domain `latenta.dev` in Vercel + DNS (A/CNAME gemäss Vercel)
-4. Deploy → Smoke-Test: Start, Fragebogen, Bildanalyse, DB, Vergleich, Labor, FAQ, 404
-
-### 3. Kurz prüfen nach Go-Live
-
-- `/sitemap.xml` erreichbar
-- Kein «Mock-Daten»-Hinweis (Directus erreichbar)
-- Weg B mit echtem Upload
-- OG-Vorschau (z. B. opengraph.xyz)
-
 ## Dokumentation
 
-Fortlaufendes Entwicklungsjournal mit Entscheidungen und Reflexion: [Dokumentation.md](Dokumentation.md)
+Fortlaufendes Entwicklungsjournal: [Dokumentation.md](Dokumentation.md)
 
 ## Lizenz & Quellen
 

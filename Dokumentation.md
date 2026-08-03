@@ -9,12 +9,17 @@ Abgabetermin: **7. August 2026**
 
 ## Aktueller Stand (3. August 2026)
 
-**Erledigt:** Phasen 1–6b, SEO/GEO-Basis (FAQ, Structured Data, Sitemap), Legal und Favicon.
+**Live:** [https://latenta.dev](https://latenta.dev) (Vercel) · CMS [https://cms.latenta.dev](https://cms.latenta.dev) (Hetzner Cloud + Docker + Caddy).
 
-**Nächste Session:** Deploy (Vercel + Directus Hosting) und README-Reflexion finalisieren.
+**Erledigt:** Phasen 1–6b, SEO/GEO, Legal, branded 404, produktives Deploy, Daten + Bilder auf Prod.
+
+**Nächste Session (Abgabe-Polish):** README-Reflexion finalisieren, offene Git-Commits, optional Impressum-Adresse / a11y.
 
 | Was | Wo nachschlagen |
 |-----|-----------------|
+| Live-Frontend | `https://latenta.dev` |
+| Live-CMS | `https://cms.latenta.dev` |
+| Hetzner-Deploy-Vorlagen | `deploy/hetzner/` |
 | Datenbank-UI | `pages/database/`, `components/database/` |
 | Vergleichsmodus | `composables/useFilmCompare.ts`, `pages/database/compare.vue` |
 | Filter-Logik | `composables/useFilmstockFilters.ts` |
@@ -22,12 +27,11 @@ Abgabetermin: **7. August 2026**
 | Fragebogen-UI | `pages/decision-helper/`, `components/decision-helper/` |
 | KI-Bildanalyse | `server/api/analyze-image.post.ts`, `server/utils/anthropic.ts` |
 | SEO / GEO | `composables/useSeoPage.ts`, `composables/useJsonLd.ts`, `pages/faq.vue`, `/sitemap.xml` |
+| Bilder lokal→Prod | `npm run data:mirror:images` |
 | Matcher testen | `npm run test:recommendation` |
 | Entwicklungsassistent | `pages/development/`, `components/development-assistant/` |
-| Rezepte seeden | `npm run data:seed:recipes` |
-| Bilder seeden | `npm run data:seed:images` (Unsplash → Directus) |
-| Asset-URLs | `composables/useDirectusAsset.ts` |
 | Impressum / Datenschutz | `pages/impressum.vue`, `pages/datenschutz.vue` |
+| Error-Page | `error.vue` |
 
 ---
 
@@ -321,6 +325,19 @@ Pro Film ~6 Unsplash-Calls; bei Rate-Limit bricht das Script ab. Nach ~1 h erneu
 
 **Entscheidungen:** FAQ als eigene Seite (GEO-Hub); kein Analytics; kein `@nuxtjs/seo`-Bundle.
 
+## Deploy Produktiv (abgeschlossen)
+
+**Ziel:** Öffentliche Live-URL für die Abgabe.
+
+**Umgesetzt:**
+1. Hetzner Cloud VPS (Ubuntu, Docker, UFW) – Multi-Projekt-Layout unter `/opt/latenta`
+2. Directus 11.5.1 + Postgres 16 hinter Caddy → `https://cms.latenta.dev`
+3. Schema/Seed/Rezepte via npm-Scripts gegen Prod; Bilder via `data:mirror:images` (lokal → Prod, ohne Unsplash)
+4. Nuxt auf Vercel mit Domain `latenta.dev`; Env: Site-URL, Directus-URL/Token, Anthropic
+5. Smoke-Test Live: Weg A/B, Filmstocks inkl. Bilder, FAQ, 404
+
+**Entscheidungen:** CMS nicht auf Vercel (kein Directus dort); Caddy für TLS/Subdomain; Bilder spiegeln statt erneut Unsplash.
+
 ## Design & UX – Roadmap
 
 | Phase | Inhalt | Status |
@@ -337,6 +354,8 @@ Pro Film ~6 Unsplash-Calls; bei Rate-Limit bricht das Script ab. Nach ~1 h erneu
 | 5C | Impressum, Datenschutz, Favicon | **Erledigt** |
 | 6 | Weg B (KI-Bildanalyse) | **Erledigt** |
 | 6b | Vergleichsmodus Datenbank | **Erledigt** |
+| SEO/GEO | FAQ, JSON-LD, Sitemap, OG | Erledigt |
+| Deploy | Vercel + Hetzner Directus | Erledigt |
 
 ---
 
@@ -369,6 +388,8 @@ Pro Film ~6 Unsplash-Calls; bei Rate-Limit bricht das Script ab. Nach ~1 h erneu
 | 2026-08-03 | Ein API-Call (`analyze-image`) inkl. Empfehlung | Weniger Roundtrips, Key bleibt serverseitig |
 | 2026-08-03 | Vergleich: max. 3, eigene Route, Toggle auf Karte | Mobil nutzbar, Detail-Navigation bleibt |
 | 2026-08-03 | SEO/GEO: FAQ + JSON-LD + Sitemap, kein SEO-Bundle | Abgabetauglich, zitierbarer Content-Hub |
+| 2026-08-03 | CMS auf Hetzner, Frontend Vercel | Directus braucht eigenen Host; Domain bei Vercel |
+| 2026-08-03 | Bilder lokal→Prod spiegeln (`data:mirror:images`) | Kein zweiter Unsplash-Lauf, Attribution bleibt |
 
 ---
 
@@ -426,6 +447,10 @@ Weg B nutzt Claude Vision, mappt aber bewusst auf dieselben Antwort-Enums wie de
 
 Der Vergleichsmodus bleibt bewusst klein: Auswahl per Toggle auf der Karte (ohne Detail-Klick zu blockieren), sticky Bar, Attribut-Tabelle. Max. 3 Filme reicht für Einsteiger-Entscheidungen; Diff-Highlighting und Bildvergleiche wären Scope-Risiko vor Abgabe.
 
+### Deploy
+
+Die Trennung Vercel (Nuxt) / Hetzner (Directus) folgt der Stack-Entscheidung und hält API-Keys sowie CMS-Betrieb unter Kontrolle. Caddy vereinfacht TLS für `cms.latenta.dev`. Das Image-Mirror-Script vermeidet doppelte Unsplash-Kosten und erhält bestehende Attributionen.
+
 ---
 
 ## Changelog
@@ -450,3 +475,5 @@ Der Vergleichsmodus bleibt bewusst klein: Auswahl per Toggle auf der Karte (ohne
 | 2026-08-03 | Phase 6b: Vergleichsmodus (Toggle, CompareBar, /database/compare) |
 | 2026-08-03 | SEO/GEO: useSeoPage, JSON-LD, FAQ, sitemap.xml, og.jpg |
 | 2026-08-03 | Custom error.vue (404/500 im Branding) |
+| 2026-08-03 | Live-Deploy: Vercel + Hetzner Directus/Caddy, Daten+Bilder auf Prod |
+| 2026-08-03 | `data:mirror:images` + `deploy/hetzner/` Vorlagen |
