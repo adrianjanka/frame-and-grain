@@ -43,7 +43,7 @@ Das erste Lehrprojekt-Konzept war eine interaktive Ausstellung («Korn») mit To
 
 ---
 
-## Phase 1 – Fundament (abgeschlossen)
+## Phase 1 – Fundament
 
 **Ziel:** Lauffähiges Nuxt-3-Grundgerüst mit Tailwind, lokalem Directus, TypeScript-Types und Startseite.
 
@@ -62,7 +62,7 @@ Das erste Lehrprojekt-Konzept war eine interaktive Ausstellung («Korn») mit To
 
 ---
 
-## Phase 1.5 – Use-Case, Schema & Datenpipeline (abgeschlossen)
+## Phase 1.5 – Use-Case, Schema & Datenpipeline 
 
 **Ziel:** Fragebogen-Logik, Matching, minimales Directus-Schema und automatisierte Film-Daten – Grundlage für Weg A.
 
@@ -122,7 +122,7 @@ npm run data:seed         # enriched.json → Directus
 
 ---
 
-## Phase 1.5b – Inhaltsqualität & Sprache (abgeschlossen)
+## Phase 1.5b – Inhaltsqualität & Sprache 
 
 ### Problem: Stimmungs-Tags (gelöst)
 
@@ -157,7 +157,7 @@ Junction-Felder `filmstocks_stimmungs_tags` hatten `meta: null` → Admin-UI-Feh
 
 ---
 
-## Phase 1.6 – Design Foundation (abgeschlossen)
+## Phase 1.6 – Design Foundation 
 
 **Ziel:** Visuelles Fundament vor der Fragebogen-UI – nicht im Wireframe-Look bauen.
 
@@ -173,7 +173,7 @@ Junction-Felder `filmstocks_stimmungs_tags` hatten `meta: null` → Admin-UI-Feh
 
 ---
 
-## Phase 2 – Fragebogen-UI + Ergebnis Weg A (abgeschlossen)
+## Phase 2 – Fragebogen-UI + Ergebnis Weg A 
 
 **Ziel:** Interaktiver 6-Schritte-Fragebogen mit Matcher und Top-3-Ergebnis im finalen Design.
 
@@ -188,7 +188,7 @@ Junction-Felder `filmstocks_stimmungs_tags` hatten `meta: null` → Admin-UI-Feh
 
 ---
 
-## Phase 3 – Filmstock-Datenbank UI (abgeschlossen)
+## Phase 3 – Filmstock-Datenbank UI 
 
 **Ziel:** Browse-Interface für published Filme mit Filter-Chips und Detailseite.
 
@@ -204,7 +204,7 @@ Junction-Felder `filmstocks_stimmungs_tags` hatten `meta: null` → Admin-UI-Feh
 
 ---
 
-## Phase 3.1 – Datenbank-Filter & Pagination (abgeschlossen)
+## Phase 3.1 – Datenbank-Filter & Pagination 
 
 **Ziel:** Gleichhohe Kacheln, kombinierbare Filter (AND-Logik) und clientseitige Pagination.
 
@@ -224,7 +224,7 @@ Junction-Felder `filmstocks_stimmungs_tags` hatten `meta: null` → Admin-UI-Feh
 
 ---
 
-## Phase 4 – Entwicklungsassistent (abgeschlossen)
+## Phase 4 – Entwicklungsassistent 
 
 **Ziel:** Schritt-für-Schritt-Laborbegleitung mit Countdown-Timer, mobil optimiert (grosse Touch-Targets, Labormodus 1B).
 
@@ -238,7 +238,7 @@ Junction-Felder `filmstocks_stimmungs_tags` hatten `meta: null` → Admin-UI-Feh
 
 **Entscheidungen:** S/W + C-41; Einstieg nur über `/development` (kein CTA auf Detailseite); Timer pro Schritt mit Pause/Fortsetzen; Wake Lock + Vibration bei Timer-Ende; Quellenangabe sichtbar.
 
-## Phase 5A – Bild-Infrastruktur (abgeschlossen)
+## Phase 5A – Bild-Infrastruktur 
 
 **Ziel:** Rollenfotos + Beispielaufnahmen anzeigbar machen; Inhalte aus lizenzfreien Stock-Quellen (Unsplash) nach Directus importieren.
 
@@ -259,7 +259,7 @@ npm run data:seed:images -- --limit=2
 
 Pro Film ~6 Unsplash-Calls; bei Rate-Limit bricht das Script ab. Nach ~1 h erneut (idempotent). `bild` braucht die Relation zu `directus_files` (`npm run directus:setup`).
 
-## Phase 5B – Animationen (abgeschlossen)
+## Phase 5B – Animationen 
 
 **Ziel:** Zurückhaltende Motion für Hierarchie und Präsenz – Analog-Ästhetik, kein UI-Lärm.
 
@@ -273,7 +273,7 @@ Pro Film ~6 Unsplash-Calls; bei Rate-Limit bricht das Script ab. Nach ~1 h erneu
 
 **Entscheidungen:** Wenige, bewusste Motionen statt überall Transition; reduced-motion first-class.
 
-## Phase 5C – Legal & Favicon (abgeschlossen)
+## Phase 5C – Legal & Favicon 
 
 **Ziel:** Impressum und Datenschutz verlinken; Favicon für Browser-Tab.
 
@@ -285,7 +285,7 @@ Pro Film ~6 Unsplash-Calls; bei Rate-Limit bricht das Script ab. Nach ~1 h erneu
 
 **Hinweis:** Postadresse im Impressum aktuell «auf Anfrage»; bei Bedarf ergänzen.
 
-## Phase 6 – Weg B KI-Bildanalyse (abgeschlossen)
+## Phase 6 – Weg B KI-Bildanalyse 
 
 **Ziel:** Zweiter Einstieg im Decision Helper: Foto hochladen → Claude Vision → Top-3-Empfehlung.
 
@@ -299,7 +299,7 @@ Pro Film ~6 Unsplash-Calls; bei Rate-Limit bricht das Script ab. Nach ~1 h erneu
 
 **Entscheidungen:** Claude mappt auf dieselben Fragebogen-Enums (kein paralleler Tag-Matcher); ein API-Call inkl. Matching; Key nur serverseitig; Bild nicht speichern.
 
-## Phase 6b – Vergleichsmodus Datenbank (abgeschlossen)
+## Phase 6b – Vergleichsmodus Datenbank 
 
 **Ziel:** Bis zu 3 Filme in der Datenbank markieren und Attribute nebeneinander vergleichen.
 
@@ -312,7 +312,7 @@ Pro Film ~6 Unsplash-Calls; bei Rate-Limit bricht das Script ab. Nach ~1 h erneu
 
 **Entscheidungen:** Eigene Route statt Modal; max. 3; kein Diff-Highlighting; keine Beispielbild-Vergleiche in v1.
 
-## SEO & GEO (abgeschlossen)
+## SEO & GEO 
 
 **Ziel:** Crawlbar und für generative Suche zitierbar machen – ohne Blog oder SEO-Modul-Ökosystem.
 
@@ -327,7 +327,7 @@ Pro Film ~6 Unsplash-Calls; bei Rate-Limit bricht das Script ab. Nach ~1 h erneu
 
 **Entscheidungen:** FAQ als eigene Seite (GEO-Hub); kein Analytics; kein `@nuxtjs/seo`-Bundle.
 
-## Deploy Produktiv (abgeschlossen)
+## Deploy Produktiv 
 
 **Ziel:** Öffentliche Live-URL für die Abgabe.
 
