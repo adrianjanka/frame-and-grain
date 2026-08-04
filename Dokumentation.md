@@ -43,12 +43,6 @@ Das erste Lehrprojekt-Konzept war eine interaktive Ausstellung («Korn») mit To
 
 ---
 
-## Arbeitsweise
-
-**Stand 3. Juli 2026:** Alle Architektur-, Stack- und Konzeptentscheidungen werden direkt in Cursor getroffen und hier dokumentiert. Kein separater Architektur-Chat mehr.
-
----
-
 ## Phase 1 – Fundament (abgeschlossen)
 
 **Ziel:** Lauffähiges Nuxt-3-Grundgerüst mit Tailwind, lokalem Directus, TypeScript-Types und Startseite.
@@ -403,7 +397,7 @@ Pro Film ~6 Unsplash-Calls; bei Rate-Limit bricht das Script ab. Nach ~1 h erneu
 
 ## Reflexion
 
-Phasenweise technische Reflexion (Prozessbeleg). Thematische Abgabe-Reflexion, Pivot und KI-Transparenz: [README.md](README.md).
+Phasenweise technische Reflexion (Prozessbeleg). Thematische Abgabe-Reflexion, Lehrprojekt-Änderung und KI-Transparenz: [README.md](README.md).
 
 ### Phase 1
 

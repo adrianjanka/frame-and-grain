@@ -105,7 +105,7 @@ Details zu Phasen und Umsetzungspfaden: [Dokumentation.md](Dokumentation.md).
 
 Progressive Enhancement hat den Scope steuerbar gehalten: zuerst prüfbare Empfehlungslogik und UI, dann Bilder, zuletzt KI. Das Datenmodell aus dem Use-Case blieb schlank. Die Hybrid-Anreicherung (Regeln für Drafts, KI nur für published) war effizienter als pauschale Keyword-Tags über den ganzen Katalog.
 
-### Pivot vom ursprünglichen Konzept
+### Anpassung vom ursprünglichen Konzept
 
 Das erste Lehrprojekt-Konzept war eine interaktive Ausstellung («Korn») mit TouchDesigner-Installation und physischer Station in einer Galerie in Chur, verbunden mit der Bachelorthesis zum Analogfoto-Revival. Beim Kolloquium wurde klar, dass der Scope einer eigenen Ausstellung unterschätzt worden war: zu viele Abhängigkeiten von anderen Personen, ein Aufwand, der zum Lehrprojekt und zur eigenen Motivation nicht mehr passte. Stattdessen sollte etwas entstehen, das bereits gekonnt wird und mehr Spass macht – eine Website zu programmieren. Aus dieser Einsicht und der Besprechung mit Jan folgte die Umstrukturierung des Plans hin zu latenta.dev; die Ausstellung wurde deshalb nicht umgesetzt.
 
