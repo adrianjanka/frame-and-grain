@@ -3,7 +3,14 @@
 Fortlaufendes Entwicklungsjournal für das Lehrprojekt (FHGR, mmp23c).  
 Abgabetermin: **7. August 2026**
 
-> Diese Datei wird bei jeder relevanten Projektphase aktualisiert – Entscheidungen, Umsetzung, Reflexion.
+> Diese Datei wird bei jeder relevanten Projektphase aktualisiert – Entscheidungen, Umsetzung, Reflexion.  
+> Bewertungsdokument (Pitch, Technologieentscheide, thematische Reflexion): [README.md](README.md).
+
+---
+
+## Vorgeschichte
+
+Das erste Lehrprojekt-Konzept war eine interaktive Ausstellung («Korn») mit TouchDesigner-Installation und physischer Station in einer Galerie in Chur, kombiniert mit der Bachelorthesis zum Analogfoto-Revival. Nach dem Kolloquium im fünften Semester wurde der Plan umstrukturiert: Scope und Abhängigkeiten einer eigenen Ausstellung waren zu gross; der Fokus wechselte auf eine Webapplikation. Am 9. Juli 2026 folgte die Umbenennung von «Frame & Grain» zu latenta.dev. Ausführliche Begründung und Reflexion: [README.md](README.md).
 
 ---
 
@@ -11,9 +18,9 @@ Abgabetermin: **7. August 2026**
 
 **Live:** [https://latenta.dev](https://latenta.dev) (Vercel) · CMS [https://cms.latenta.dev](https://cms.latenta.dev) (Hetzner Cloud + Docker + Caddy).
 
-**Erledigt:** Phasen 1–6b, SEO/GEO, Legal, branded 404, produktives Deploy, Daten + Bilder auf Prod, Asset-Proxy (`/api/assets`), Skip-Link, README-Reflexion.
+**Erledigt:** Phasen 1–6b, SEO/GEO, Legal, branded 404, produktives Deploy, Daten + Bilder auf Prod, Asset-Proxy (`/api/assets`), Skip-Link, README nach FHGR-Kriterien neu strukturiert (inkl. Weg-B-Erklärung, Screenshot-Checkliste unter `docs/screenshots/`).
 
-**Rest bis Abgabe:** Deploy des Asset-Proxys prüfen (Incognito/Mobil), Search Console manuell, letzter Review.
+**Rest bis Abgabe:** Search Console manuell, letzter Review.
 
 | Was | Wo nachschlagen |
 |-----|-----------------|
@@ -396,6 +403,8 @@ Pro Film ~6 Unsplash-Calls; bei Rate-Limit bricht das Script ab. Nach ~1 h erneu
 
 ## Reflexion
 
+Phasenweise technische Reflexion (Prozessbeleg). Thematische Abgabe-Reflexion, Pivot und KI-Transparenz: [README.md](README.md).
+
 ### Phase 1
 
 Die Grundstruktur folgt bewusst dem «Progressive Enhancement»-Prinzip: Weg A (Fragebogen) vor Weg B (KI).
@@ -454,7 +463,7 @@ Die Trennung Vercel (Nuxt) / Hetzner (Directus) folgt der Stack-Entscheidung und
 
 ### Abgabe-Polish (4. August 2026)
 
-Directus-Assets waren ohne Auth **403** – deshalb wirkten Bilder nur mit Cache/eingeloggtem Browser, nicht in Incognito/Mobil. Lösung: Nuxt-Proxy `/api/assets/[id]` mit serverseitigem `DIRECTUS_TOKEN`; Frontend baut relative Proxy-URLs. README enthält Zielsetzung, Limitierungen, KI-Transparenz und Learnings für die Abgabe. Skip-Link ergänzt; Postadresse-Hinweis im Impressum entfernt (E-Mail reicht).
+Directus-Assets waren ohne Auth **403** – deshalb wirkten Bilder nur mit Cache/eingeloggtem Browser, nicht in Incognito/Mobil. Lösung: Nuxt-Proxy `/api/assets/[id]` mit serverseitigem `DIRECTUS_TOKEN`; Frontend baut relative Proxy-URLs. Skip-Link ergänzt; Postadresse-Hinweis im Impressum entfernt (E-Mail reicht). README wurde anschliessend als FHGR-Bewertungsdokument neu gegliedert (siehe Changelog).
 
 ---
 
@@ -484,4 +493,4 @@ Directus-Assets waren ohne Auth **403** – deshalb wirkten Bilder nur mit Cache
 | 2026-08-03 | `data:mirror:images` + `deploy/hetzner/` Vorlagen |
 | 2026-08-04 | Asset-Proxy `/api/assets` (öffentliche Bilder ohne Public-Read auf files) |
 | 2026-08-04 | Skip-Link, Impressum ohne Postadresse-Hinweis |
-| 2026-08-04 | README-Reflexion (Ziele, Limitierungen, KI, Learnings) |
+| 2026-08-04 | README nach FHGR-Kriterien neu strukturiert; Vorgeschichte + Screenshot-Checkliste; Doku verlinkt |

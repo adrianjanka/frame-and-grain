@@ -167,7 +167,7 @@ function extractErrorMessage(err: unknown): string {
   <div v-else class="flex min-h-[calc(100vh-8rem)] flex-col">
     <div class="motion-fade-up mx-auto w-full max-w-lg flex-1 px-6 pb-40 pt-8 sm:px-8 sm:pt-10">
       <p class="text-xs font-semibold uppercase tracking-[0.12em] text-latenta-varnish dark:text-text-muted">
-        Weg B · KI-Bildanalyse
+        KI-Bildanalyse
       </p>
       <h1 class="mt-3 font-display text-3xl uppercase leading-none text-text sm:text-4xl">
         Foto hochladen

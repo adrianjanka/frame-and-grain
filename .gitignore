@@ -26,3 +26,5 @@ logs
 # Rohexport kann neu generiert werden
 data/filmstocks.raw.json
 data/filmstocks.transformed.json
+
+Abgabe.md
