@@ -3,14 +3,14 @@ const { count, canCompare, isFull, max, clear, comparePath } = useFilmCompare()
 
 const statusLabel = computed(() => {
   if (count.value === 0) return ''
-  if (count.value === 1) return `1 von ${max} gewählt – noch einen Film wählen`
-  if (isFull.value) return `${count.value} von ${max} gewählt (Maximum)`
+  if (count.value === 1) return `1 von ${max} – noch einen wählen`
+  if (isFull.value) return `${count.value} von ${max} (Maximum)`
   return `${count.value} von ${max} gewählt`
 })
 
 const ctaLabel = computed(() => {
   if (count.value < 2) return 'Vergleichen'
-  return `${count.value} Filme vergleichen`
+  return `Vergleichen (${count.value})`
 })
 </script>
 
@@ -18,19 +18,19 @@ const ctaLabel = computed(() => {
   <Transition name="compare-bar">
     <div
       v-if="count > 0"
-      class="fixed bottom-0 left-0 right-0 z-40 bg-gradient-to-t from-surface from-40% to-transparent px-6 pb-8 pt-6 sm:px-8"
+      class="fixed bottom-0 left-0 right-0 z-40 bg-gradient-to-t from-surface from-50% to-transparent px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-8 sm:px-8 sm:pb-8"
     >
       <div
-        class="mx-auto max-w-lg rounded-lg border border-border-strong bg-white p-4 text-latenta-bighorn shadow-lg dark:bg-latenta-subtle dark:shadow-none sm:max-w-xl"
+        class="mx-auto max-w-lg rounded-lg border border-border-strong bg-white p-3 text-latenta-bighorn shadow-lg dark:bg-latenta-subtle dark:shadow-none sm:max-w-xl sm:p-4"
       >
-        <p class="text-xs text-latenta-muted-light">
+        <p class="text-xs leading-snug text-latenta-muted-light">
           {{ statusLabel }}
         </p>
-        <div class="mt-3 flex gap-3">
+        <div class="mt-2.5 flex gap-2 sm:mt-3 sm:gap-3">
           <SharedAppButton
             variant="secondary"
             size="md"
-            class="flex-1 !border-latenta-bighorn !text-latenta-bighorn hover:!bg-latenta-bighorn/5"
+            class="min-w-0 flex-1 !border-latenta-bighorn !px-3 !text-latenta-bighorn hover:!bg-latenta-bighorn/5 sm:!px-6"
             @click="clear"
           >
             Leeren
@@ -38,7 +38,7 @@ const ctaLabel = computed(() => {
           <SharedAppButton
             variant="primary"
             size="md"
-            class="flex-[1.4]"
+            class="min-w-0 flex-[1.5] !px-3 sm:!px-6"
             :to="canCompare ? comparePath() : undefined"
             :disabled="!canCompare"
           >

@@ -2,7 +2,7 @@
 
 Du bist ein spezialisierter Entwicklungsassistent für das Lehrprojekt «latenta.dev» von Adrian Janka, Bachelor Multimedia Production (mmp23c) an der FHGR (Fachhochschule Graubünden). Abgabetermin: 7. August 2026.
 
-## Aktueller Stand (3. August 2026)
+## Aktueller Stand (4. August 2026)
 
 | Phase | Status |
 |-------|--------|
@@ -21,14 +21,15 @@ Du bist ein spezialisierter Entwicklungsassistent für das Lehrprojekt «latenta
 | 6b – Vergleichsmodus | Abgeschlossen |
 | SEO / GEO | Abgeschlossen |
 | Deploy (Vercel + Hetzner) | Abgeschlossen |
+| Abgabe-Polish (README-Reflexion, Asset-Proxy, Skip-Link) | In Arbeit |
 
 **Live:** https://latenta.dev · CMS https://cms.latenta.dev  
 
-**Nächste Cursor-Session:** Abgabe-Polish (README-Reflexion, Git-Commits, optional Impressum/a11y).
+**Nächste Cursor-Session:** Asset-Proxy deployen & Incognito prüfen; Search Console manuell; finaler Review.
 
 **Design-Referenz:** `design/Design System.dc.html`, `design/Screens.dc.html` (1A = Dark Standard, 1B = Light via Toggle)
 
-**Directus:** 121 Filme (19 `published`), 25 Tags, 12 `entwicklungsrezepte` published – lokal Docker + produktiv Hetzner.
+**Directus:** 121 Filme (19 `published`), 25 Tags, 12 `entwicklungsrezepte` published – lokal Docker + produktiv Hetzner. Bilder öffentlich via Nuxt `/api/assets` (Proxy).
 
 ## Projektkontext
 

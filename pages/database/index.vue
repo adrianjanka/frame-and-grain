@@ -42,7 +42,7 @@ function handleFilterChange(key: keyof FilmstockFilterState, value: string) {
 <template>
   <div
     class="mx-auto max-w-lg px-6 pt-8 sm:max-w-xl sm:px-8 sm:pt-10"
-    :class="count > 0 ? 'pb-36' : 'pb-16'"
+    :class="count > 0 ? 'pb-40 sm:pb-36' : 'pb-16'"
   >
     <h1 class="font-display text-[2rem] uppercase leading-none text-text sm:text-[2rem]">
       Filmstocks

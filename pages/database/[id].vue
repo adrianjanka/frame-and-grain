@@ -11,10 +11,10 @@ if (error.value || !data.value?.data) {
 }
 
 const film = computed(() => data.value!.data)
-const { assetUrl } = useDirectusAsset()
+const { absoluteAssetUrl } = useDirectusAsset()
 
 const ogImage = computed(() =>
-  assetUrl(film.value.bild, { width: 1200, quality: 80, fit: 'cover' }),
+  absoluteAssetUrl(film.value.bild, { width: 1200, quality: 80, fit: 'cover' }),
 )
 
 useSeoPage({

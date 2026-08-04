@@ -23,14 +23,16 @@ latenta.dev unterstützt Analogfotograf:innen in drei Bereichen:
 | CMS-Hosting | Hetzner Cloud VPS + Docker + Caddy (`cms.latenta.dev`) |
 | KI | Anthropic Claude API (serverseitig, Weg B + Daten-Anreicherung) |
 
-## Aktueller Stand (3. August 2026)
+## Aktueller Stand (4. August 2026)
 
-| Erledigt | Offen bis Abgabe |
-|----------|------------------|
-| Kernprodukt (Weg A/B, DB, Vergleich, Labor) | README-Reflexion / Limitierungen finalisieren |
-| SEO/GEO, FAQ, branded 404 | Git-History committen (Deploy-/Mirror-Dateien) |
-| Live-Deploy Vercel + Hetzner Directus | Optional: Impressum-Adresse, a11y-Polish |
-| Bilder auf Prod (Mirror von lokal) | Optional: Search Console / OG-Check |
+Produkt und Live-Deploy sind abgabebereit. Offene Restarbeiten: Search Console (manuell), letzter Doku-Feinschliff nach Review.
+
+| Erledigt | Optional / manuell |
+|----------|-------------------|
+| Kernprodukt (Weg A/B, DB, Vergleich, Labor) | Google Search Console verifizieren |
+| SEO/GEO, FAQ, branded 404, Skip-Link | |
+| Live-Deploy Vercel + Hetzner Directus | |
+| Bilder auf Prod (Mirror) + Asset-Proxy für öffentliche Anzeige | |
 
 ## Lokales Setup
 
@@ -101,6 +103,8 @@ Compose-/Caddy-Vorlagen: [`deploy/hetzner/`](deploy/hetzner/).
 | `DIRECTUS_TOKEN` | Static Token (Server) |
 | `ANTHROPIC_API_KEY` | Anthropic Key (Server) |
 
+Bilder werden über `/api/assets/[id]` mit serverseitigem Token geladen (kein Public-Read auf `directus_files` nötig, Token bleibt im Frontend unsichtbar).
+
 ### Daten nach Prod
 
 ```bash
@@ -116,12 +120,94 @@ export DIRECTUS_SOURCE_TOKEN="…"
 npm run data:mirror:images
 ```
 
+### Directus-Benutzer für Referent:innen (nur Lesen)
+
+Damit Prüfungspersonen das CMS einsehen können, ohne Admin-Rechte zu brauchen: einen **read-only**-Benutzer anlegen und Zugangsdaten **privat** teilen (nicht ins Repo, nicht ins README).
+
+Login als Admin: [https://cms.latenta.dev](https://cms.latenta.dev)
+
+#### 1. Policy anlegen (Rechte-Paket)
+
+1. Links unten auf **Settings** (Zahnrad) → **Access Control** → **Policies**
+2. **Create Policy** / `+`
+3. Name z. B. `Referent Lesen`
+4. **App Access:** an (Data Studio sichtbar)
+5. **Admin Access:** aus
+6. Unter den Collections die folgenden Rechte setzen – jeweils nur **Read** (All), kein Create/Update/Delete:
+   - `filmstocks`
+   - `stimmungs_tags`
+   - `entwicklungsrezepte`
+   - zugehörige Junctions, falls sichtbar (z. B. `filmstocks_stimmungs_tags`, `filmstocks_beispielbilder`)
+   - `directus_files` (sonst keine Bildvorschau in der Admin-UI)
+7. Speichern
+
+#### 2. Rolle anlegen
+
+1. In **Access Control** → **Roles** → **Create Role**
+2. Name z. B. `Referent`
+3. Die Policy `Referent Lesen` der Rolle zuweisen
+4. Speichern
+
+#### 3. Benutzer anlegen
+
+1. In der Seitenleiste **User Directory** (oder Settings → Users) → **Create User**
+2. Felder z. B.:
+   - **First Name / Last Name:** `Referent` / `FHGR`
+   - **Email:** eigene Adresse oder eine Weiterleitungsadresse (z. B. von dir)
+   - **Password:** starkes Einmalpasswort (Passwort-Manager)
+   - **Role:** `Referent`
+   - **Status:** `Active`
+3. Speichern
+
+#### 4. An Referent:innen weitergeben
+
+Nur privat (E-Mail / Moodle / persönlich):
+
+| | |
+|--|--|
+| URL | `https://cms.latenta.dev` |
+| E-Mail | die eben angelegte Adresse |
+| Passwort | das Einmalpasswort |
+
+Hinweise:
+
+- **Nicht** den Admin-Account teilen.
+- Nach der Prüfung: Benutzer auf Status **Suspended** setzen oder löschen.
+- Die Live-App unter [https://latenta.dev](https://latenta.dev) braucht keinen Directus-Login; der CMS-Zugang ist nur für Einblick in Datenmodell und Inhalte.
+
 ## Limitierungen (MVP)
 
-- Fokus 35mm / published Filme (nicht der gesamte Katalog)
-- KI-Bildanalyse: Bild wird transient an Anthropic gesendet, nicht bei uns gespeichert
+- Fokus 35mm / published Filme (19 für Matcher und UI, nicht der gesamte Katalog von 121)
+- KI-Bildanalyse: Bild wird transient an Anthropic gesendet, nicht bei uns gespeichert; Analyse ist stimmungsbasiert, kein Ersatz für Farblabor-Expertise
 - Kein Shop, keine Benutzerkonten, kein Analytics-Tracking
 - UI und Inhalte bewusst Deutsch (kein i18n vor Abgabe)
+- Vergleichsmodus max. 3 Filme; kein Diff-Highlighting über Pixel
+- Entwicklungsrezepte als Orientierung, nicht als verbindliche Laboranweisung
+
+## Reflexion
+
+### Zielsetzung und Ergebnis
+
+Das Ziel war eine praxisnahe Webapplikation für Analogfotograf:innen: Orientierung bei der Filmwahl, ein durchsuchbarer Filmstock-Katalog und eine mobil nutzbare Laborbegleitung. Das Kernprodukt ist live und deckt diese drei Säulen ab. Weg A (Fragebogen) liefert nachvollziehbare Empfehlungen ohne KI; Weg B (Bildanalyse) ergänzt denselben Matcher – die Scoring-Logik bleibt einheitlich und prüfbar.
+
+### Gestalterische und handwerkliche Umsetzung
+
+Design folgt einem eigenen Dual-Theme (Dunkelkammer / Labor) mit Anton-Typografie und Grain – nicht dem generischen «AI-Look». Progressive Enhancement war Leitprinzip: Matcher und Datenbank zuerst, Bilder und Motion danach, KI zuletzt. Die Trennung Vercel (Frontend) / Hetzner (Directus) hält CMS und Secrets unter Kontrolle; Assets laufen über einen serverseitigen Proxy, damit Bilder auch ohne eingeloggte Directus-Session öffentlich sichtbar sind.
+
+### Kreativität und Eigenständigkeit (KI)
+
+Die Innovation liegt in Weg B: Claude Vision mappt ein Upload-Bild auf dieselben Antwort-Enums wie der Fragebogen. Die KI ersetzt den Matcher nicht, sondern füllt ihn. Die Analyse-Zusammenfassung im UI macht die KI-Nutzung für Nutzer:innen und für die FHGR-Transparenzpflicht sichtbar. Zusätzlich wurde KI gezielt für die Anreicherung der 19 published Filme (Tags, deutsche Texte) eingesetzt – nicht pauschal für den gesamten Katalog.
+
+### Learnings
+
+- **Datenmodell aus dem Use-Case:** Fragebogen und Matching zuerst zu entwerfen hat ein schlankeres Directus-Schema ergeben als ein «Film-CMS von oben».
+- **Hybrid-Anreicherung:** Regelbasierte Tags waren inkonsistent; gezielter KI-Einsatz nur auf published Items plus `sanitizeTags()` war effizienter.
+- **Hosting-Realität:** Directus gehört nicht auf Vercel; ein kleiner VPS mit Docker/Caddy ist für ein Lehrprojekt wartbar und nachvollziehbar.
+- **Öffentliche Assets:** CMS-Dateirechte und Frontend-URL-Bau müssen früh mitgedacht werden – sonst wirken Bilder «bei mir», aber nicht in Incognito/Mobil.
+
+### Was bewusst weggelassen wurde
+
+Shop, Accounts, Community und Mehrsprachigkeit hätten den Fokus verwässert. Der Vergleichsmodus bleibt klein; der Entwicklungsassistent priorisiert grosse Touch-Targets und Timer statt Feature-Vollständigkeit. Das passt zur Abgabe als MVP mit klarem Nutzen statt Feature-Breite.
 
 ## Projektstruktur
 
@@ -132,7 +218,7 @@ latenta-dev/
 ├── data/                # Fragebogen, Tags, enriched JSON, FAQ
 ├── deploy/hetzner/      # Prod Compose + Caddy-Vorlagen
 ├── scripts/             # Datenpipeline, Seed, Image-Mirror
-├── server/api/          # filmstocks, analyze-image, …
+├── server/api/          # filmstocks, analyze-image, assets-Proxy, …
 ├── docker/              # lokales Directus + Postgres
 └── Dokumentation.md     # Entwicklungsjournal
 ```

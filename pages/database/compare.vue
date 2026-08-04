@@ -49,10 +49,10 @@ function backToDatabase() {
 </script>
 
 <template>
-  <div class="motion-fade-up mx-auto max-w-lg px-6 pb-16 pt-8 sm:max-w-xl sm:px-8 sm:pt-10">
+  <div class="motion-fade-up mx-auto max-w-lg px-4 pb-16 pt-8 sm:max-w-3xl sm:px-8 sm:pt-10">
     <button
       type="button"
-      class="mb-8 inline-flex items-center gap-1 text-sm text-text-muted transition hover:text-text"
+      class="mb-6 inline-flex items-center gap-1 text-sm text-text-muted transition hover:text-text sm:mb-8"
       @click="backToDatabase"
     >
       ← Zurück zur Übersicht
@@ -73,7 +73,7 @@ function backToDatabase() {
       Filme konnten nicht geladen werden.
     </div>
 
-    <div v-else-if="compareFilms.length >= 2" class="mt-8">
+    <div v-else-if="compareFilms.length >= 2" class="mt-6 sm:mt-8">
       <DatabaseCompareTable :films="compareFilms" />
     </div>
   </div>

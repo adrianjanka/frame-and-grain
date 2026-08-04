@@ -7,13 +7,13 @@ Abgabetermin: **7. August 2026**
 
 ---
 
-## Aktueller Stand (3. August 2026)
+## Aktueller Stand (4. August 2026)
 
 **Live:** [https://latenta.dev](https://latenta.dev) (Vercel) · CMS [https://cms.latenta.dev](https://cms.latenta.dev) (Hetzner Cloud + Docker + Caddy).
 
-**Erledigt:** Phasen 1–6b, SEO/GEO, Legal, branded 404, produktives Deploy, Daten + Bilder auf Prod.
+**Erledigt:** Phasen 1–6b, SEO/GEO, Legal, branded 404, produktives Deploy, Daten + Bilder auf Prod, Asset-Proxy (`/api/assets`), Skip-Link, README-Reflexion.
 
-**Nächste Session (Abgabe-Polish):** README-Reflexion finalisieren, offene Git-Commits, optional Impressum-Adresse / a11y.
+**Rest bis Abgabe:** Deploy des Asset-Proxys prüfen (Incognito/Mobil), Search Console manuell, letzter Review.
 
 | Was | Wo nachschlagen |
 |-----|-----------------|
@@ -28,6 +28,7 @@ Abgabetermin: **7. August 2026**
 | KI-Bildanalyse | `server/api/analyze-image.post.ts`, `server/utils/anthropic.ts` |
 | SEO / GEO | `composables/useSeoPage.ts`, `composables/useJsonLd.ts`, `pages/faq.vue`, `/sitemap.xml` |
 | Bilder lokal→Prod | `npm run data:mirror:images` |
+| Öffentliche Bilder (Proxy) | `server/api/assets/[id].get.ts`, `composables/useDirectusAsset.ts` |
 | Matcher testen | `npm run test:recommendation` |
 | Entwicklungsassistent | `pages/development/`, `components/development-assistant/` |
 | Impressum / Datenschutz | `pages/impressum.vue`, `pages/datenschutz.vue` |
@@ -451,6 +452,10 @@ Der Vergleichsmodus bleibt bewusst klein: Auswahl per Toggle auf der Karte (ohne
 
 Die Trennung Vercel (Nuxt) / Hetzner (Directus) folgt der Stack-Entscheidung und hält API-Keys sowie CMS-Betrieb unter Kontrolle. Caddy vereinfacht TLS für `cms.latenta.dev`. Das Image-Mirror-Script vermeidet doppelte Unsplash-Kosten und erhält bestehende Attributionen.
 
+### Abgabe-Polish (4. August 2026)
+
+Directus-Assets waren ohne Auth **403** – deshalb wirkten Bilder nur mit Cache/eingeloggtem Browser, nicht in Incognito/Mobil. Lösung: Nuxt-Proxy `/api/assets/[id]` mit serverseitigem `DIRECTUS_TOKEN`; Frontend baut relative Proxy-URLs. README enthält Zielsetzung, Limitierungen, KI-Transparenz und Learnings für die Abgabe. Skip-Link ergänzt; Postadresse-Hinweis im Impressum entfernt (E-Mail reicht).
+
 ---
 
 ## Changelog
@@ -477,3 +482,6 @@ Die Trennung Vercel (Nuxt) / Hetzner (Directus) folgt der Stack-Entscheidung und
 | 2026-08-03 | Custom error.vue (404/500 im Branding) |
 | 2026-08-03 | Live-Deploy: Vercel + Hetzner Directus/Caddy, Daten+Bilder auf Prod |
 | 2026-08-03 | `data:mirror:images` + `deploy/hetzner/` Vorlagen |
+| 2026-08-04 | Asset-Proxy `/api/assets` (öffentliche Bilder ohne Public-Read auf files) |
+| 2026-08-04 | Skip-Link, Impressum ohne Postadresse-Hinweis |
+| 2026-08-04 | README-Reflexion (Ziele, Limitierungen, KI, Learnings) |

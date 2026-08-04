@@ -40,9 +40,6 @@ useSeoPage({
             adi.janka@bluewin.ch
           </a>
         </p>
-        <p class="mt-2 text-xs text-text-subtle">
-          Postadresse auf Anfrage per E-Mail.
-        </p>
       </div>
 
       <div>
